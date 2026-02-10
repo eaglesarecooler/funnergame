@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Rift Arena</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="hud-top">
+      <h1>Neon Rift Arena ⚡</h1>
+      <div class="top-right">
+        <button id="pauseBtn">Pause</button>
+        <button id="muteBtn">Mute</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="left-panel card">
+        <h2>Controls</h2>
+        <ul>
+          <li><strong>W A S D</strong>: Move</li>
+          <li><strong>Mouse</strong>: Aim</li>
+          <li><strong>Left Click</strong>: Shoot</li>
+          <li><strong>Shift</strong>: Dash</li>
+          <li><strong>E</strong>: Use power-up</li>
+        </ul>
+
+        <h2>Stats</h2>
+        <p>Wave: <span id="wave">1</span></p>
+        <p>Score: <span id="score">0</span></p>
+        <p>Combo: <span id="combo">x1</span></p>
+        <p>Coins: <span id="coins">0</span></p>
+        <p>Health: <span id="health">100</span></p>
+        <p>Shield: <span id="shield">0</span></p>
+
+        <h2>Power Core</h2>
+        <p id="powerState">Ready</p>
+        <button id="upgradeBtn">Open Upgrade Shop</button>
+      </section>
+
+      <section class="game-wrap card">
+        <canvas id="gameCanvas" width="960" height="600"></canvas>
+        <div id="overlay" class="overlay hidden"></div>
+      </section>
+
+      <section class="right-panel card">
+        <h2>Mission Board</h2>
+        <div id="missions" class="missions"></div>
+
+        <h2>Event Feed</h2>
+        <div id="feed" class="feed"></div>
+      </section>
+    </main>
+
+    <footer class="card footer">
+      <p>Survive as many waves as possible. Every 5 waves unlocks a Rift Boss. GitHub Pages ready 🎮</p>
+    </footer>
+  </div>
+
+  <div id="shopModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <h2>Upgrade Shop</h2>
+      <p>Spend coins to grow ridiculous power.</p>
+      <div id="shopItems"></div>
+      <button id="closeShop">Close</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
